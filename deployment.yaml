@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-flask-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devops-flask-api
+  template:
+    metadata:
+      labels:
+        app: devops-flask-api
+    spec:
+      containers:
+      - name: devops-flask-api
+        image: <your-dockerhub-username>/devops-flask-api:latest
+        ports:
+        - containerPort: 5000
